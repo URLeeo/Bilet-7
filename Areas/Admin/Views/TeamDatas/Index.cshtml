@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Bilet_7.Models.TeamData>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<table class="table">
+    <thead class="thead-dark">
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">WorkRole</th>
+            <th scope="col">Image</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model){
+            <tr>
+                <th scope="row">@item.Id</th>
+                <td>@item.Name</td>
+                <td>@item.WorkRole</td>
+                <td><img src=~/assets/img/team/@item.ImageUrl width="50px" height="50px"/></td>
+                <td>
+                    <a asp-area="Admin" asp-route-id="@item.Id"  asp-controller="TeamDatas" asp-action="Edit" class="btn btn-primary">Update</a>
+                    <a asp-area="Admin" asp-route-id="@item.Id" asp-controller="TeamDatas" asp-action="Details" class="btn btn-info">Details</a>
+                    <a asp-area="Admin" asp-route-id="@item.Id" asp-controller="TeamDatas" asp-action="Delete" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-area="Admin" asp-controller="TeamDatas" asp-action="Create" class="btn btn-info" >Create</a>
